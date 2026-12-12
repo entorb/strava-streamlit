@@ -33,6 +33,7 @@ def init_sentry() -> None:
         dsn=st.secrets["sentry_dsn"],
         environment=ENV,
         send_default_pii=False,
+        max_request_body_size="never",
         traces_sample_rate=0.0,
         # auto integrations import every installed SDK (RAM), errors come via logging
         auto_enabling_integrations=False,
