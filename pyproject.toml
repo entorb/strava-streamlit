@@ -9,7 +9,7 @@ dependencies = [
     "openpyxl==3.1.5",
     "pandas==3.1.1",
     "requests==2.34.2",
-    "sentry-sdk==2.74.0",
+    "sentry-sdk==3.1.0",
     "streamlit==1.67.0",
     "xlsxwriter==3.3.1",
 ]
@@ -43,7 +43,9 @@ required-version = "~=0.13.6"
 exclude-newer = "7 days"
 # watchdog 7.0.0: first release with cp314 macOS wheels
 # TODO: remove after 07.11.26
-exclude-newer-package = { watchdog = false }
+# sentry-sdk 3.1.0: match prod (3.x already installed there)
+# TODO: remove after 18.12.26
+exclude-newer-package = { watchdog = false, sentry-sdk = false }
 
 [tool.pyright]
 include = ["src"]
