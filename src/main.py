@@ -32,7 +32,8 @@ def init_sentry() -> None:
     sentry_sdk.init(
         dsn=st.secrets["sentry_dsn"],
         environment=ENV,
-        send_default_pii=False,
+        # replaces send_default_pii (removed in v3)
+        data_collection={"user_info": False},
         max_request_body_size="never",
         traces_sample_rate=0.0,
         # auto integrations import every installed SDK (RAM), errors come via logging
