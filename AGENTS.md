@@ -63,6 +63,7 @@ Conventions applied here:
 
 ## Lint & constraints
 
+- PROD installs `requirements.txt` with `>=` (shared server env), so it can run newer majors than `uv.lock` (sentry-sdk 3 removed `send_default_pii` and crashed PROD). Check new majors of deps before relying on removed options.
 - Python 3.14 only: PEP 649 deferred annotations (no `from __future__ import annotations`, `TYPE_CHECKING` imports in annotations are fine), PEP 695 generics, PEP 758 `except A, B:`.
 - File I/O: always `encoding="utf-8"` (`read_text`, `write_text`, `open`, `to_csv`).
 - pandas 3 (Copy-on-Write, string dtype: missing = NaN, use `pd.notna`).
