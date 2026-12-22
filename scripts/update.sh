@@ -24,7 +24,7 @@ if [ -n "$(git status --porcelain)" ]; then
   # shellcheck disable=SC2086
   git add $FILES
   # shellcheck disable=SC2086
-  git diff --staged --quiet || git commit -m "chore(deps): Package update" -- $FILES
+  git diff --staged --quiet || git commit -m "chore: Package updates" -- $FILES
   git push
 fi
 
