@@ -39,7 +39,7 @@ exclude_lines = ["pragma: no cover", "if __name__ == \"__main__\":"]
 
 [tool.uv]
 add-bounds = "exact"
-required-version = "~=0.13.6"
+required-version = "~=0.14.0"
 exclude-newer = "7 days"
 # watchdog 7.0.0: first release with cp314 macOS wheels
 # TODO: remove after 07.11.26
